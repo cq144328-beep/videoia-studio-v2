@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827"><title>VideoIA Studio</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--line:#2b3a54;--text:#f4f7fb;--muted:#a9b7ca;--blue:#5b8cff;--cyan:#65d6e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b3155 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px max(5vw,20px);border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#0b1220ed;backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#081323;font-size:20px}
+.pill{border:1px solid #316b58;color:#8ee4b8;background:#15382d;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700}
+main{max-width:1160px;margin:auto;padding:30px 20px 65px}.hero{text-align:center;margin:12px auto 28px;max-width:760px}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px}.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:12px 0}.gradient{background:linear-gradient(90deg,#fff,#80c9ff,#79e5d1);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#152238,#111b2c);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 55px #0002;margin-bottom:16px}.panel h2{margin:0 0 5px;font-size:19px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px;color:#dce7f5}textarea,input,select{width:100%;background:#0b1525;border:1px solid #34445e;border-radius:10px;color:var(--text);padding:11px 12px;font:inherit;outline:none}textarea{min-height:105px;resize:vertical}textarea:focus,input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #65d6e822}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.hint{font-size:12px;color:var(--muted);margin-top:6px}.btn{border:0;border-radius:11px;padding:11px 14px;font:700 14px system-ui;cursor:pointer;transition:.2s}.primary{width:100%;margin-top:18px;background:linear-gradient(100deg,#5b8cff,#54c9dc);color:#071324}.secondary{background:#243653;color:#eaf3ff;border:1px solid #3b5275}.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.preview{min-height:300px}.empty{min-height:250px;border:1px dashed #40516c;border-radius:14px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);background:linear-gradient(135deg,#14233a,#101a2a)}.empty .big{font-size:42px}.scene{border:1px solid var(--line);background:#0d1829;border-radius:12px;padding:13px;margin-top:10px}.scenehead{display:flex;justify-content:space-between;gap:10px;align-items:center}.scenehead strong{font-size:14px}.time{font-size:11px;color:var(--cyan);white-space:nowrap}.scene p{color:#c3d0e1;font-size:13px;margin:8px 0}.prompt{font-size:12px;color:#a9c0df;background:#14233a;border-radius:8px;padding:9px;overflow-wrap:anywhere}
+.notice{margin:14px 0;padding:14px 16px;border:1px solid #715e2d;background:#302916;border-radius:13px;color:#f4df9c;font-size:12px}.notice strong{color:#fff0b8}.status{font-size:12px;border-radius:10px;padding:10px 12px;background:#142a3d;color:#b9e9f4;margin-top:12px;display:none}.feature{border:1px solid #30445f;border-radius:12px;padding:12px;background:#101c2d;margin-top:10px}.feature h3{margin:0 0 4px;font-size:14px}.feature p{margin:0;color:var(--muted);font-size:12px}.footer{text-align:center;color:#74849b;font-size:12px;margin-top:24px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}header{padding:13px 16px}main{padding-top:20px}.panel{padding:17px}}
+@media(max-width:430px){.two{grid-template-columns:1fr}.hero p{font-size:14px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">▶</div>VideoIA Studio</div><span class="pill">EDICIÓN GRATUITA</span></header>
+<main>
+<section class="hero"><div class="eyebrow">Tu idea · Tu historia · Tu video</div><h1>Crea videos que <span class="gradient">cobran vida</span></h1><p>Diseña tu historia, prepara escenas y genera un primer video MP4 de escenas gráficas desde esta misma aplicación.</p></section>
+<div class="layout">
+<div>
+<section class="panel">
+<h2>🎬 1. Crear proyecto</h2><p class="sub">Describe la historia y configura el resultado.</p>
+<label for="idea">¿De qué tratará tu video?</label><textarea id="idea" placeholder="Ejemplo: Lúa es una tortuguita que descubre cómo encender las estrellas para ayudar a sus amigos..."></textarea>
+<div class="two">
+<div><label for="style">Estilo visual</label><select id="style"><option>Animación 3D infantil</option><option>Realista cinematográfico</option><option>Anime</option><option>Documental</option><option>Ilustración 2D</option><option>Publicidad de producto</option></select></div>
+<div><label for="duration">Duración</label><select id="duration"><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="90">90 segundos</option><option value="120">2 minutos</option></select></div>
+<div><label for="format">Formato</label><select id="format"><option value="9:16">Vertical 9:16 · Reels/TikTok</option><option value="16:9">Horizontal 16:9 · YouTube</option><option value="1:1">Cuadrado 1:1</option></select></div>
+<div><label for="audience">Público</label><select id="audience"><option>Niños y familias</option><option>Público general</option><option>Jóvenes</option><option>Clientes y compradores</option><option>Estudiantes</option></select></div>
+</div>
+<label for="character">👤 Personaje principal (para mantener consistencia)</label><textarea id="character" style="min-height:75px" placeholder="Ejemplo: Lúa, tortuguita verde menta, ojos grandes color miel, caparazón violeta con estrellas doradas, pañuelo amarillo. Mantener exactamente el mismo diseño en todas las escenas."></textarea>
+<div class="hint">Consejo: describe colores, ropa, rasgos y accesorios. Esta ficha se repetirá en los prompts de cada escena.</div>
+</section>
+<section class="panel">
+<h2>🔊 2. Voz, música y efectos</h2><p class="sub">Configura el audio de tu video.</p>
+<div class="two">
+<div><label for="voice">Voz en español</label><select id="voice"><option value="female">Voz femenina cálida</option><option value="male">Voz masculina alegre</option><option value="neutral">Voz neutra narrativa</option><option value="none">Sin narración</option></select></div>
+<div><label for="music">Música de fondo</label><select id="music"><option>Fantasía alegre</option><option>Aventura emocionante</option><option>Suave y relajante</option><option>Misterio mágico</option><option>Corporativa moderna</option><option>Sin música</option></select></div>
+</div>
+<label for="effects">Efectos de sonido</label><select id="effects"><option>Ambiente natural y destellos mágicos</option><option>Pasos, puertas y movimientos</option><option>Agua, viento y naturaleza</option><option>Impactos y transiciones</option><option>Sin efectos</option></select>
+<div class="actions"><button class="btn secondary" id="speak">▶ Escuchar voz de prueba</button><button class="btn secondary" id="stopSpeak">■ Detener voz</button></div>
+<p class="hint">La voz de prueba utiliza las voces españolas disponibles en tu navegador o dispositivo. No crea todavía una pista de audio descargable.</p>
+</section>
+<button class="btn primary" id="generate">✨ Crear guion, escenas y prompts IA</button>
+</div>
+<div>
+<section class="panel preview"><h2>🪄 3. Storyboard</h2><p class="sub">Escenas y prompts con la ficha del personaje integrada.</p><div id="output" class="empty"><div><div class="big">🎞️</div><strong>Tu historia comienza aquí</strong><p>Escribe una idea y crea tu storyboard.</p></div></div><div id="buttons" class="actions" hidden><button class="btn secondary" id="copy">Copiar prompts</button><button class="btn secondary" id="downloadScript">Descargar guion .txt</button></div></section>
+<section class="panel"><h2>🚀 4. Generación y exportación</h2><p class="sub">Genera y descarga un MP4 de escenas gráficas con tu historia.</p>
+<div class="feature"><h3>🎥 Generación de MP4</h3><p>La versión actual crea un video MP4 con tarjetas visuales y texto. Todavía no genera clips animados mediante un modelo de IA.</p></div>
+<div class="feature"><h3>🎭 Personajes consistentes</h3><p>Se envía la misma ficha visual a cada escena. Para consistencia avanzada se necesita referencia de imagen o función de personaje del proveedor.</p></div>
+<div class="feature"><h3>🎵 Audio</h3><p>El MP4 de prueba se genera sin música ni narración descargable. La voz disponible en el navegador es solo una prueba.</p></div>
+<div class="feature"><h3>📥 Descarga MP4</h3><p>El MP4 final estará disponible cuando el motor conectado termine de renderizarlo.</p></div>
+<div class="hint">Servidor conectado automáticamente. No necesitas configurar una dirección ni introducir claves.</div>
+<button class="btn primary" id="render">🎬 Generar y descargar MP4</button><div id="renderStatus" class="status" role="status"></div>
+</section>
+</div></div>
+<div class="notice"><strong>Importante y transparente:</strong> esta versión genera un MP4 básico con escenas gráficas y texto. No crea todavía animación generativa, música ni una pista de voz descargable. Para esas funciones habrá que conectar proveedores externos, que pueden tener límites o costos. La instancia gratuita de Render puede suspenderse por inactividad y sus archivos temporales no son almacenamiento permanente.</div>
+<div class="footer">VideoIA Studio · Prototipo web · Tus ideas merecen cobrar vida</div>
+</main>
+<script>
+let latest='';
+const $=id=>document.getElementById(id);
+const chunks=[
+['Presentación','Presenta al personaje y el lugar donde comienza la historia.'],
+['El descubrimiento','El personaje descubre algo inesperado que despierta su curiosidad.'],
+['El desafío','Surge un pequeño problema que debe resolver.'],
+['La aventura','El personaje actúa, conoce aliados y busca una solución.'],
+['El momento especial','Ocurre el momento más emocionante y visualmente memorable.'],
+['La solución','El problema se resuelve con creatividad, valentía o colaboración.'],
+['El aprendizaje','Se muestra lo que el personaje aprendió y cómo cambió.'],
+['Cierre','Termina con una imagen memorable y un mensaje positivo.']
+];
+function makeScenes(){
+ const idea=$('idea').value.trim();if(!idea){$('idea').focus();$('idea').placeholder='Primero escribe una idea para tu video.';return}
+ const style=$('style').value,dur=+$('duration').value,format=$('format').value,voice=$('voice').value,character=$('character').value.trim()||'Personaje principal descrito por la historia; conservar su apariencia en todas las escenas.',music=$('music').value,effects=$('effects').value;
+ const count=dur<=30?4:dur<=60?6:dur<=90?8:10,sec=dur/count,out=$('output');out.className='';out.innerHTML='';
+ const title=document.createElement('div');title.innerHTML='<span class="pill">BORRADOR DE PRODUCCIÓN</span><h3 style="margin:10px 0 4px">Tu historia en '+count+' escenas</h3><p style="margin:0;color:#a9b7ca;font-size:12px">'+style+' · '+format+' · '+dur+' s</p>';out.appendChild(title);
+ let lines=['VIDEOIA STUDIO — PROYECTO DE VIDEO','Idea: '+idea,'Estilo: '+style,'Duración: '+dur+' segundos','Formato: '+format,'Personaje constante: '+character,'Voz: '+voice,'Música: '+music,'Efectos: '+effects,''];
+ for(let i=0;i<count;i++){
+  const [name,desc]=chunks[Math.min(i,chunks.length-1)],start=Math.round(i*sec),end=Math.round((i+1)*sec);
+  const prompt=`${style}. ${desc} Historia: "${idea}". PERSONAJE — mantener exactamente el mismo diseño en todas las escenas: ${character}. No cambiar rostro, colores, ropa, proporciones ni accesorios. Movimiento natural y fluido, iluminación cinematográfica, composición clara, sin texto ni subtítulos incrustados. Formato ${format}.`;
+  const card=document.createElement('div');card.className='scene';
+  const head=document.createElement('div');head.className='scenehead';const strong=document.createElement('strong');strong.textContent=`Escena ${i+1}: ${name}`;const time=document.createElement('span');time.className='time';time.textContent=`${start}–${end} s`;head.append(strong,time);
+  const p=document.createElement('p');p.textContent=desc;
+  const narr=document.createElement('p');narr.innerHTML='<b style="color:#dce7f5">Audio:</b> Voz '+(voice==='none'?'desactivada':voice==='female'?'femenina cálida':voice==='male'?'masculina alegre':'neutra')+'; música: '+music.toLowerCase()+'; efectos: '+effects.toLowerCase()+'.';
+  const pr=document.createElement('div');pr.className='prompt';pr.textContent='Prompt visual: '+prompt;card.append(head,p,narr,pr);out.appendChild(card);
+  lines.push(`ESCENA ${i+1} — ${name} (${start}-${end} s)`,desc,`Audio: ${narr.textContent}`,`Prompt visual: ${prompt}`,'');
+ }
+ latest=lines.join('\n');$('buttons').hidden=false;$('renderStatus').style.display='none';
+}
+$('generate').addEventListener('click',makeScenes);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(latest);$('copy').textContent='¡Copiado!';setTimeout(()=>$('copy').textContent='Copiar prompts',1500)}catch(e){alert('No se pudo copiar. Descarga el guion .txt.')}});
+$('downloadScript').addEventListener('click',()=>{const b=new Blob([latest],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='videoia-studio-proyecto.txt';a.click();URL.revokeObjectURL(u)});
+$('speak').addEventListener('click',()=>{if(!('speechSynthesis'in window)){alert('Tu navegador no admite síntesis de voz.');return}const text=$('idea').value.trim()||'Hola, bienvenidos a una nueva aventura creada con VideoIA Studio.';speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='es-ES';const voices=speechSynthesis.getVoices();const spanish=voices.filter(v=>v.lang.toLowerCase().startsWith('es'));if(spanish.length){const preferred=$('voice').value==='male'?spanish.find(v=>/male|mascul/i.test(v.name)):spanish.find(v=>/female|mujer|woman/i.test(v.name));u.voice=preferred||spanish[0]}u.rate=.95;u.pitch=$('voice').value==='female'?1.12:1;speechSynthesis.speak(u)});
+$('stopSpeak').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel()});
+$('render').addEventListener('click',async()=>{
+ const status=$('renderStatus');status.style.display='block';const base=window.location.origin;
+ if(!latest){status.textContent='Primero crea el guion y las escenas.';return}
+ status.textContent='Enviando el proyecto al servidor…';
+ try{
+  const formatValue=$('format').value==='9:16'?'vertical':$('format').value==='1:1'?'square':'horizontal';
+  const res=await fetch(base+'/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idea:$('idea').value.trim(),duration:Number($('duration').value),format:formatValue})});
+  if(!res.ok)throw new Error('El servidor respondió con estado '+res.status);
+  const data=await res.json();
+  if(data.download_url){const downloadUrl=new URL(data.download_url,base).href;status.innerHTML='¡MP4 generado! <a style="color:#8ee4b8" href="'+downloadUrl+'" download>Descargar MP4</a>'}
+  else if(data.status_url){status.textContent='Generación iniciada. Estado del trabajo: '+data.status_url+' (consulta el servidor hasta que termine).'}
+  else{status.textContent='El servidor recibió el proyecto, pero no devolvió download_url ni status_url.'}
+ }catch(e){status.textContent='No se pudo completar la generación: '+e.message+'. Comprueba tu conexión e inténtalo de nuevo.'}
+});
+</script></body></html>
